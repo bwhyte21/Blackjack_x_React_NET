@@ -7,7 +7,7 @@
 [![.NET 9](https://img.shields.io/badge/.NET-9.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/9.0)
 [![React](https://img.shields.io/badge/React-19.2-61DAFB?logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-7.3-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.3-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![MUI](https://img.shields.io/badge/MUI-7.3-007FFF?logo=mui&logoColor=white)](https://mui.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -30,7 +30,7 @@
 **Gameplay**
 - Full Blackjack rules (hit, stand, bust)
 - Ace-aware scoring (1 or 11)
-- Dealer AI (draws until ≥ 17)
+- Dealer AI (draws until >= 17)
 - Auto deck reshuffle (< 26 cards)
 
 </td>
@@ -57,7 +57,7 @@
 <td>
 
 **Developer Experience**
-- Vite 7 HMR
+- Vite 8 HMR
 - MSBuild integration
 - Vitest + React Testing Library
 - SCSS modules
@@ -73,7 +73,7 @@
 ### Prerequisites
 
 - [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
-- [Node.js 18+](https://nodejs.org/)
+- [Node.js 20.19+ / 22.12+](https://nodejs.org/) (required by Vite 8)
 
 ### Installation & Run
 
@@ -86,7 +86,8 @@ cd Blackjack_x_React_NET
 dotnet build
 dotnet run
 
-# Navigate to https://localhost:5001
+# Navigate to the URL shown in console output
+# (http://localhost:5114, or https://localhost:7297 with the HTTPS profile)
 ```
 
 ### Frontend Development (Hot Reload)
@@ -163,7 +164,7 @@ Client-side game logic built with **modern React patterns**:
 |------------|---------|---------|
 | **React** | 19.2 | UI framework |
 | **TypeScript** | 5.9 | Type safety |
-| **Vite** | 7.3 | Build tool + HMR |
+| **Vite** | 8.3 | Build tool + HMR |
 | **Material-UI** | 7.3 | Component library |
 | **SCSS** | - | Styling |
 | **Vitest** | - | Unit testing |
@@ -197,7 +198,7 @@ Client-side game logic built with **modern React patterns**:
 
 <br>
 
-- Card sprites from `full_deck.png` (93px x 115px per card)
+- Card sprites from `full_deck.png` (84px x 115px per card, positioned in `Card/Card.module.scss`)
 - 3D rotation animations (`rotateInCard`, `flipCard`)
 - MUI dark theme with custom palette:
   - **Table**: `#0d5d0d` (green)
@@ -224,8 +225,9 @@ Blackjack_x_React_NET/
 │   │   │   └── useGameState.ts
 │   │   ├── types/                 # TypeScript definitions
 │   │   │   └── game.types.ts
-│   │   ├── styles/                # SCSS modules
-│   │   │   ├── cards.scss        # Card sprite positioning
+│   │   ├── styles/                # SCSS partials
+│   │   │   ├── _variables.scss   # Card dimensions + animation timing
+│   │   │   ├── _mixins.scss      # Card animation + 3D rotation mixins
 │   │   │   ├── animations.scss   # 3D card animations
 │   │   │   └── global.scss
 │   │   ├── test/                  # Test utilities
@@ -248,7 +250,7 @@ Blackjack_x_React_NET/
 ├── appsettings.json
 ├── appsettings.Production.json
 ├── BlackjackReact.csproj          # MSBuild React integration
-└── SECURITY_PLAN.md               # Comprehensive security guide
+└── SECURITY.md                    # Security policy
 ```
 
 ---
@@ -267,7 +269,7 @@ sequenceDiagram
     D->>D: Fischer-Yates shuffle
     G->>S: newHand()
     S->>D: Deal 2 cards to Dealer
-    S->>D: Deal 2 cards to Player
+    S->>D: Deal 2 cards to each player
     S->>G: Display hands
 
     P->>G: Click "Hit"
@@ -295,10 +297,10 @@ sequenceDiagram
 
 ### Step-by-Step
 
-1. **New Hand**: Dealer gets 2 cards (one face-down), Player One gets 2 cards
+1. **New Hand**: Dealer and all three players get 2 cards each (dealer's first card face-down); only Player One is interactive
 2. **Player Turn**: Click **Hit** (draw card) or **Stand** (end turn)
 3. **Bust Detection**: If player exceeds 21, dealer wins automatically
-4. **Dealer AI**: Dealer reveals hole card, draws until score ≥ 17
+4. **Dealer AI**: Dealer reveals hole card, draws until score >= 17
 5. **Scoring**: Highest score ≤ 21 wins; Aces count as 1 or 11
 6. **Auto Reshuffle**: Deck reshuffles when < 26 cards remain
 
@@ -310,15 +312,15 @@ The application implements **production-grade security measures**:
 
 | Security Feature | Status | Description |
 |------------------|--------|-------------|
-| **Content Security Policy** | ✅ | Prevents XSS attacks |
-| **CORS Protection** | ✅ | Explicit origin allowlist |
-| **Host Header Filtering** | ✅ | Prevents injection attacks |
-| **Request Size Limits** | ✅ | DoS mitigation (10MB max) |
-| **HSTS** | ✅ | HTTP Strict Transport Security |
-| **Anti-Forgery Tokens** | ✅ | CSRF protection configured |
-| **Secure Error Handling** | ✅ | No information leakage |
+| **Content Security Policy** | Yes | Prevents XSS attacks |
+| **CORS Protection** | Yes | Explicit origin allowlist |
+| **Host Header Filtering** | Yes | Prevents injection attacks |
+| **Request Size Limits** | Yes | DoS mitigation (10MB max) |
+| **HSTS** | Yes | HTTP Strict Transport Security |
+| **Anti-Forgery Tokens** | Yes | CSRF protection configured |
+| **Secure Error Handling** | Yes | No information leakage |
 
-> **See [SECURITY_PLAN.md](./SECURITY_PLAN.md)** for the complete security architecture and implementation roadmap.
+> **See [SECURITY.md](./SECURITY.md)** for the security policy and vulnerability reporting process.
 
 ---
 
@@ -359,7 +361,7 @@ dotnet run
 
 **Access Points:**
 - Vite HMR: `http://localhost:5173`
-- Full integrated app: `https://localhost:5001`
+- Full integrated app: `https://localhost:7297` (or `http://localhost:5114`)
 
 ### Configuration
 
@@ -403,7 +405,7 @@ policy.WithOrigins("https://yourdomain.com")
 - ![React](https://img.shields.io/badge/React-19.2-61DAFB?logo=react) React 19.2
 - ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript) TypeScript 5.9
 - ![MUI](https://img.shields.io/badge/MUI-7-007FFF?logo=mui) Material-UI 7
-- ![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite) Vite 7
+- ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite) Vite 8
 - SCSS
 - Vitest
 - React Testing Library
