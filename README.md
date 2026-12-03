@@ -13,7 +13,7 @@
 
 ![Blackjack Game](./blackjackReact_img.png)
 
-*Features production-grade security hardening, Material-UI design, and smooth card animations*
+_Features production-grade security hardening, Material-UI design, and smooth card animations_
 
 [Features](#features) | [Quick Start](#quick-start) | [Architecture](#architecture) | [Security](#security) | [Development](#development)
 
@@ -28,6 +28,7 @@
 <td width="50%">
 
 **Gameplay**
+
 - Full Blackjack rules (hit, stand, bust)
 - Ace-aware scoring (1 or 11)
 - Dealer AI (draws until >= 17)
@@ -37,6 +38,7 @@
 <td width="50%">
 
 **Frontend**
+
 - React 19 + TypeScript 5.9
 - Material-UI v7 dark theme
 - 3D card flip animations
@@ -48,6 +50,7 @@
 <td>
 
 **Security**
+
 - Content Security Policy (CSP)
 - CORS protection
 - Anti-forgery tokens
@@ -57,6 +60,7 @@
 <td>
 
 **Developer Experience**
+
 - Vite 8 HMR
 - MSBuild integration
 - Vitest + React Testing Library
@@ -137,14 +141,14 @@ Minimal ASP.NET Core MVC backend serving the React SPA with **enterprise-grade s
 
 **Security Features**
 
-| Feature | Implementation |
-|---------|----------------|
-| **CSP Headers** | Prevents XSS attacks |
-| **CORS Policy** | Explicit origin allowlist |
-| **Anti-Forgery** | CSRF token configuration |
+| Feature            | Implementation                       |
+| ------------------ | ------------------------------------ |
+| **CSP Headers**    | Prevents XSS attacks                 |
+| **CORS Policy**    | Explicit origin allowlist            |
+| **Anti-Forgery**   | CSRF token configuration             |
 | **Request Limits** | 10MB max, 100 concurrent connections |
-| **Host Filtering** | Prevents Host Header attacks |
-| **HSTS** | HTTP Strict Transport Security |
+| **Host Filtering** | Prevents Host Header attacks         |
+| **HSTS**           | HTTP Strict Transport Security       |
 | **Error Handling** | No information leakage in production |
 
 **Key Files**
@@ -160,15 +164,15 @@ Client-side game logic built with **modern React patterns**:
 
 **Tech Stack**
 
-| Technology | Version | Purpose |
-|------------|---------|---------|
-| **React** | 19.2 | UI framework |
-| **TypeScript** | 5.9 | Type safety |
-| **Vite** | 8.3 | Build tool + HMR |
-| **Material-UI** | 7.3 | Component library |
-| **SCSS** | - | Styling |
-| **Vitest** | - | Unit testing |
-| **React Testing Library** | - | Component testing |
+| Technology                | Version | Purpose           |
+| ------------------------- | ------- | ----------------- |
+| **React**                 | 19.2    | UI framework      |
+| **TypeScript**            | 5.9     | Type safety       |
+| **Vite**                  | 8.3     | Build tool + HMR  |
+| **Material-UI**           | 7.3     | Component library |
+| **SCSS**                  | -       | Styling           |
+| **Vitest**                | -       | Unit testing      |
+| **React Testing Library** | -       | Component testing |
 
 <details>
 <summary><b>Core Components</b></summary>
@@ -310,15 +314,15 @@ sequenceDiagram
 
 The application implements **production-grade security measures**:
 
-| Security Feature | Status | Description |
-|------------------|--------|-------------|
-| **Content Security Policy** | Yes | Prevents XSS attacks |
-| **CORS Protection** | Yes | Explicit origin allowlist |
-| **Host Header Filtering** | Yes | Prevents injection attacks |
-| **Request Size Limits** | Yes | DoS mitigation (10MB max) |
-| **HSTS** | Yes | HTTP Strict Transport Security |
-| **Anti-Forgery Tokens** | Yes | CSRF protection configured |
-| **Secure Error Handling** | Yes | No information leakage |
+| Security Feature            | Status | Description                    |
+| --------------------------- | ------ | ------------------------------ |
+| **Content Security Policy** | Yes    | Prevents XSS attacks           |
+| **CORS Protection**         | Yes    | Explicit origin allowlist      |
+| **Host Header Filtering**   | Yes    | Prevents injection attacks     |
+| **Request Size Limits**     | Yes    | DoS mitigation (10MB max)      |
+| **HSTS**                    | Yes    | HTTP Strict Transport Security |
+| **Anti-Forgery Tokens**     | Yes    | CSRF protection configured     |
+| **Secure Error Handling**   | Yes    | No information leakage         |
 
 > **See [SECURITY.md](./SECURITY.md)** for the security policy and vulnerability reporting process.
 
@@ -360,6 +364,7 @@ dotnet run
 ```
 
 **Access Points:**
+
 - Vite HMR: `http://localhost:5173`
 - Full integrated app: `https://localhost:7297` (or `http://localhost:5114`)
 
@@ -395,6 +400,7 @@ policy.WithOrigins("https://yourdomain.com")
 <td width="50%">
 
 ### Backend
+
 - ![.NET](https://img.shields.io/badge/.NET-9.0-512BD4?logo=dotnet) .NET 9.0
 - ASP.NET Core MVC
 
@@ -402,6 +408,7 @@ policy.WithOrigins("https://yourdomain.com")
 <td width="50%">
 
 ### Frontend
+
 - ![React](https://img.shields.io/badge/React-19.2-61DAFB?logo=react) React 19.2
 - ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript) TypeScript 5.9
 - ![MUI](https://img.shields.io/badge/MUI-7-007FFF?logo=mui) Material-UI 7
